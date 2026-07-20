@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Nusantara: Letak Geografis & Astronomis Indonesia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for playful/educational typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle, #e0f2fe 0%, #bae6fd 100%);
+      overflow-x: hidden;
+    }
+    .font-playful {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Floating clouds animation */
+    .cloud-1 {
+      animation: floatClouds 35s linear infinite;
+    }
+    .cloud-2 {
+      animation: floatClouds 25s linear infinite;
+      animation-delay: -10s;
+    }
+    @keyframes floatClouds {
+      0% { transform: translateX(-150px) translateY(10px); opacity: 0.8; }
+      50% { opacity: 0.9; }
+      100% { transform: translateX(calc(100vw + 150px)) translateY(-10px); opacity: 0.8; }
+    }
+    /* Airplane pulse/floating */
+    @keyframes floatPlane {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    .animated-plane {
+      animation: floatPlane 6s ease-in-out infinite;
+    }
+    /* Pulse for highlight buttons */
+    .btn-pulse {
+      animation: pulseBtn 2s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+    }
+    /* Spin animations */
+    .spin-slow {
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    /* Tab Transitions */
+    .slide-enter {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+      transition: all 0.5s ease-out;
+    }
+    .slide-active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 relative select-none">
+
+  <!-- Floating Background Clouds -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="cloud-1 absolute top-[10%] left-0 w-48 opacity-60">
+      <svg viewBox="0 0 100 100" fill="#ffffff"><path d="M10 50 A20 20 0 0 1 50 50 A25 25 0 0 1 90 50 A20 20 0 0 1 10 50 Z"></path></svg>
+    </div>
+    <div class="cloud-2 absolute top-[30%] left-0 w-64 opacity-50">
+      <svg viewBox="0 0 100 100" fill="#ffffff"><path d="M10 50 A20 20 0 0 1 50 50 A25 25 0 0 1 90 50 A20 20 0 0 1 10 50 Z"></path></svg>
+    </div>
+  </div>
+
+  <!-- HEADER / NAV -->
+  <header class="bg-white/80 backdrop-blur-md border-b-2 border-sky-100 sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-sky-500 text-white rounded-2xl shadow-md animated-plane">
+          <i class="fa-solid fa-plane-departure text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-playful text-xl md:text-2xl text-sky-600 font-bold leading-tight">Petualangan Nusantara</h1>
+          <p class="text-xs text-sky-500 font-bold">Menjelajah Letak Geografis & Astronomis Indonesia</p>
+        </div>
+      </div>
+      <!-- Mode Switcher with AI Tab -->
+      <div class="flex flex-wrap items-center justify-center gap-2 bg-sky-50 p-1.5 rounded-full border border-sky-200">
+        <button id="nav-presentasi" onclick="switchMode('presentation')" class="px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-sm">
+          <i class="fa-solid fa-play-circle mr-1"></i> Mode Belajar
+        </button>
+        <button id="nav-game" onclick="switchMode('game')" class="px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 text-sky-700 hover:bg-sky-100">
+          <i class="fa-solid fa-gamepad mr-1"></i> Arena Game
+        </button>
+        <button id="nav-ai" onclick="switchMode('ai')" class="px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 text-indigo-700 hover:bg-indigo-100">
+          <i class="fa-solid fa-robot mr-1"></i> Asisten Kapten AI
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-6xl w-full mx-auto p-4 flex-grow z-10 flex flex-col justify-center">
+    
+    <!-- SECTION 1: PRESENTASI & ANIMASI INTERAKTIF -->
+    <div id="container-presentasi" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch slide-enter slide-active">
+      
+      <!-- Interactive Screen (Left Side - 8 Cols) -->
+      <div class="lg:col-span-8 bg-white rounded-3xl border-4 border-sky-400/30 shadow-2xl overflow-hidden flex flex-col justify-between min-h-[500px] relative bg-cover bg-center" style="background-image: radial-gradient(circle, #ffffff 0%, #f0f9ff 100%);">
+        
+        <!-- Top Slide Header -->
+        <div class="p-4 bg-gradient-to-r from-sky-500 to-indigo-500 text-white flex justify-between items-center shadow-md">
+          <span class="font-playful font-bold tracking-wide text-sm md:text-base uppercase flex items-center gap-2">
+            <span id="badge-chapter" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs">Misi 1</span>
+            <span id="title-slide-header">Judul Slide</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <!-- Audio Toggle -->
+            <button id="voice-toggle" onclick="toggleVoice()" class="p-2 bg-white/20 hover:bg-white/30 rounded-xl transition-all" title="Aktifkan Suara Narasi">
+              <i id="voice-icon" class="fa-solid fa-volume-high text-sm"></i>
+            </button>
+            <span class="text-xs bg-black/20 px-2 py-1 rounded-lg" id="slide-index">1 / 10</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Screen Content -->
+        <div class="flex-grow p-6 flex flex-col justify-center items-center relative overflow-hidden" id="screen-visual">
+          <!-- Content injected dynamically via JS based on slide type -->
+        </div>
+
+        <!-- Interactive Narrator Subtitle Overlay -->
+        <div class="p-4 bg-slate-900/90 text-white border-t border-slate-700 min-h-[80px] flex items-center justify-center text-center relative px-8">
+          <div class="absolute -top-4 left-6 bg-amber-400 text-slate-900 font-playful font-bold text-xs px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+            <i class="fa-solid fa-user-astronaut animate-bounce"></i> Kapten Pilot
+          </div>
+          <p id="narrator-subtitle" class="text-sm md:text-base font-medium leading-relaxed max-w-2xl text-sky-100">
+            Halo Petualang! Ayo bersiap, kencangkan sabuk pengamanmu. Kita akan terbang menjelajahi langit Nusantara yang indah!
+          </p>
+        </div>
+
+        <!-- Video Player Style Controls Bar -->
+        <div class="p-3 bg-slate-100 border-t border-slate-200 flex justify-between items-center gap-3">
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="p-2.5 bg-white hover:bg-sky-100 border border-slate-200 text-sky-600 rounded-xl transition active:scale-95 shadow-sm" title="Kembali">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <!-- Auto Play Toggle -->
+            <button id="autoplay-btn" onclick="toggleAutoplay()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition flex items-center gap-1.5 shadow-md shadow-emerald-200" title="Putar Otomatis">
+              <i id="autoplay-icon" class="fa-solid fa-circle-play"></i> <span id="autoplay-text" class="text-xs">Putar Otomatis</span>
+            </button>
+            <button onclick="nextSlide()" class="p-2.5 bg-sky-500 hover:bg-sky-600 text-white rounded-xl transition active:scale-95 shadow-md shadow-sky-200" title="Lanjut">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+          </div>
+
+          <!-- Slide progress bar -->
+          <div class="flex-grow max-w-xs md:max-w-md bg-slate-200 h-2.5 rounded-full overflow-hidden mx-2">
+            <div id="slide-progress" class="bg-sky-500 h-full transition-all duration-500" style="width: 10%;"></div>
+          </div>
+
+          <button onclick="resetPresentation()" class="p-2 bg-white hover:bg-slate-200 text-slate-500 border border-slate-200 rounded-xl transition" title="Ulangi Misi">
+            <i class="fa-solid fa-rotate-left text-xs"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Chapter Navigation List & Info (Right Side - 4 Cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <!-- Explorer Status Board -->
+        <div class="bg-gradient-to-br from-amber-400 to-orange-500 p-4 rounded-3xl text-white shadow-xl flex items-center justify-between relative overflow-hidden">
+          <div class="absolute -right-4 -bottom-4 opacity-10 text-9xl">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <h3 class="font-playful font-bold text-lg leading-tight">Papan Misi Eksplorasi</h3>
+            <p class="text-xs text-white/90">Selesaikan petualangan & kumpulkan bintang!</p>
+            <div class="flex gap-1.5 mt-2.5" id="star-rewards">
+              <i class="fa-solid fa-star text-amber-200 text-sm animate-bounce"></i>
+              <i class="fa-solid fa-star text-white/30 text-sm"></i>
+              <i class="fa-solid fa-star text-white/30 text-sm"></i>
+              <i class="fa-solid fa-star text-white/30 text-sm"></i>
+              <i class="fa-solid fa-star text-white/30 text-sm"></i>
+            </div>
+          </div>
+          <div class="bg-white/20 p-2.5 rounded-2xl text-center">
+            <span class="block font-playful font-bold text-2xl" id="xp-points">10</span>
+            <span class="text-[10px] uppercase tracking-wider font-bold">XP Skor</span>
+          </div>
+        </div>
+
+        <!-- Slide Playlist / Guide -->
+        <div class="bg-white rounded-3xl p-4 shadow-xl border border-sky-100 flex-grow flex flex-col justify-between">
+          <div>
+            <h4 class="font-playful text-slate-700 font-bold mb-3 flex items-center gap-1.5 text-sm md:text-base">
+              <i class="fa-solid fa-route text-sky-500"></i> Rencana Perjalanan Udara
+            </h4>
+            <div class="space-y-2 overflow-y-auto max-h-[300px] pr-1" id="playlist-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+            <button onclick="switchMode('game')" class="w-full py-2.5 bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white font-bold rounded-xl transition shadow-md shadow-sky-200 text-sm">
+              <i class="fa-solid fa-circle-question mr-1"></i> Coba Game & Quiz Sekarang!
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: ARENA GAME / EVALUASI INTERAKTIF -->
+    <div id="container-game" class="hidden slide-enter max-w-4xl mx-auto w-full">
+      <div class="bg-white rounded-3xl border-4 border-indigo-400/20 shadow-2xl overflow-hidden p-6">
+        
+        <!-- Game Hub Selection Screen -->
+        <div id="game-selection" class="space-y-6">
+          <div class="text-center max-w-xl mx-auto">
+            <div class="inline-block p-3 bg-amber-100 text-amber-600 rounded-2xl mb-2 animate-bounce">
+              <i class="fa-solid fa-gamepad text-3xl"></i>
+            </div>
+            <h2 class="font-playful text-3xl text-slate-800 font-bold">Pusat Misi Nusantara</h2>
+            <p class="text-slate-500 text-sm">Uji pengetahuan navigasimu dan menangkan lencana penjelajah sejati!</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Game 1: Roti Lapis -->
+            <div class="bg-gradient-to-b from-sky-50 to-white border-2 border-sky-100 hover:border-sky-300 rounded-2xl p-5 text-center transition duration-300 hover:shadow-lg flex flex-col justify-between">
+              <div>
+                <span class="inline-block p-3 bg-sky-100 text-sky-600 rounded-full mb-3"><i class="fa-solid fa-hamburger text-xl"></i></span>
+                <h3 class="font-playful font-bold text-slate-800 text-lg">Tantangan Roti Lapis</h3>
+                <p class="text-slate-500 text-xs mt-1">Letakkan benua dan samudra di lokasi yang tepat mengelilingi Indonesia!</p>
+              </div>
+              <button onclick="startMiniGame('rotilapis')" class="mt-4 w-full py-2 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl text-xs transition">Mulai Misi</button>
+            </div>
+
+            <!-- Game 2: Lintang Bujur -->
+            <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-100 hover:border-amber-300 rounded-2xl p-5 text-center transition duration-300 hover:shadow-lg flex flex-col justify-between">
+              <div>
+                <span class="inline-block p-3 bg-amber-100 text-amber-600 rounded-full mb-3"><i class="fa-solid fa-grip-lines text-xl"></i></span>
+                <h3 class="font-playful font-bold text-slate-800 text-lg">Pilah Garis Khayal</h3>
+                <p class="text-slate-500 text-xs mt-1">Kategorikan fungsi dari garis Lintang (Tidur) dan garis Bujur (Tegak) dengan cepat!</p>
+              </div>
+              <button onclick="startMiniGame('gariskhayal')" class="mt-4 w-full py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition">Mulai Misi</button>
+            </div>
+
+            <!-- Game 3: Zona Waktu -->
+            <div class="bg-gradient-to-b from-indigo-50 to-white border-2 border-indigo-100 hover:border-indigo-300 rounded-2xl p-5 text-center transition duration-300 hover:shadow-lg flex flex-col justify-between">
+              <div>
+                <span class="inline-block p-3 bg-indigo-100 text-indigo-600 rounded-full mb-3"><i class="fa-solid fa-clock-rotate-left text-xl"></i></span>
+                <h3 class="font-playful font-bold text-slate-800 text-lg">Sikronisasi Waktu</h3>
+                <p class="text-slate-500 text-xs mt-1">Sesuaikan jam sekolah anak-anak di 3 zona waktu berdasarkan aktivitas paginya!</p>
+              </div>
+              <button onclick="startMiniGame('zonawaktu')" class="mt-4 w-full py-2 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-xs transition">Mulai Misi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Active Playgrounds -->
+        <div id="game-playground" class="hidden">
+          <!-- Back button -->
+          <button onclick="quitGame()" class="mb-4 text-xs font-bold text-slate-400 hover:text-slate-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Utama Game
+          </button>
+
+          <!-- Inside active games injected here -->
+          <div id="game-content-area" class="min-h-[400px]">
+            <!-- Injected by game engine -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 3: ASISTEN KAPTEN AI (NEW SECTION) -->
+    <div id="container-ai" class="hidden slide-enter max-w-5xl mx-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left Panel: Chat with Kapten AI (7 Cols) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border-4 border-indigo-400/20 shadow-2xl overflow-hidden flex flex-col h-[550px]">
+          <!-- Chat Header -->
+          <div class="p-4 bg-gradient-to-r from-indigo-600 to-sky-600 text-white flex justify-between items-center shadow-md">
+            <span class="font-playful font-bold tracking-wide text-sm md:text-base flex items-center gap-2">
+              <i class="fa-solid fa-robot animate-pulse"></i> Tanya Kapten AI Nusantara
+            </span>
+            <span class="text-xs bg-black/20 px-2 py-1 rounded-lg">Online</span>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div id="chat-messages-container" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50">
+            <!-- Welcome message -->
+            <div class="flex gap-2.5 max-w-[85%]">
+              <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                <i class="fa-solid fa-user-astronaut text-xs"></i>
+              </div>
+              <div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed">
+                <p class="font-bold text-indigo-700 text-xs mb-1">Kapten Pilot AI</p>
+                Halo Petualang Cilik! 🌟 Aku adalah asisten pribadimu. Kamu bisa tanyakan apa saja tentang letak astronomis, iklim tropis, batas wilayah, garis khayal, atau misteri waktu di Indonesia! Mau tanya apa hari ini?
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Suggestion Chips -->
+          <div class="p-2 bg-slate-100 border-t border-slate-200 overflow-x-auto flex gap-2 whitespace-nowrap scrollbar-none">
+            <button onclick="sendQuickQuery('Mengapa Indonesia hanya memiliki 2 musim?')" class="bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 text-xs px-3 py-1.5 rounded-full transition-all shrink-0">☀️ Kenapa 2 Musim?</button>
+            <button onclick="sendQuickQuery('Apa efek garis Khatulistiwa bagi Indonesia?')" class="bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 text-xs px-3 py-1.5 rounded-full transition-all shrink-0">📍 Garis Khatulistiwa</button>
+            <button onclick="sendQuickQuery('Mengapa Papua dan Jakarta berbeda 2 jam?')" class="bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 text-xs px-3 py-1.5 rounded-full transition-all shrink-0">⏰ Beda Waktu</button>
+            <button onclick="sendQuickQuery('Apa yang dimaksud posisi silang strategis?')" class="bg-white hover:bg-indigo-50 border border-slate-200 text-indigo-700 text-xs px-3 py-1.5 rounded-full transition-all shrink-0">🚢 Posisi Silang</button>
+          </div>
+
+          <!-- Input Area -->
+          <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input type="text" id="ai-chat-input" placeholder="Tanyakan ke Kapten AI... (Contoh: Mengapa Indonesia rawan gempa?)" class="flex-grow p-3 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-indigo-500" onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendUserMessage()" class="p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl transition active:scale-95 shadow-md shadow-indigo-100" id="send-chat-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Mesin Cerita Ajaib (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- Story Generator Config Board -->
+          <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-5 rounded-3xl text-white shadow-xl flex flex-col justify-between h-full min-h-[500px]">
+            <div>
+              <h3 class="font-playful font-bold text-lg mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i> Mesin Cerita Nusantara
+              </h3>
+              <p class="text-xs text-indigo-100 mb-4 leading-relaxed">Pilihlah skenario petualanganmu, dan biarkan Kapten AI meramu cerita seru yang mendidik untukmu secara otomatis!</p>
+              
+              <!-- Config Options -->
+              <div class="space-y-3.5 text-slate-800">
+                <!-- Dropdown 1: Titik Mulai -->
+                <div class="flex flex-col gap-1 text-white">
+                  <label class="text-[11px] font-bold uppercase tracking-wide opacity-95">1. Kota Keberangkatan</label>
+                  <select id="story-city" class="p-2.5 rounded-xl text-xs bg-white text-slate-800 border-none font-semibold focus:ring-2 focus:ring-indigo-300">
+                    <option value="Sabang (Aceh) - Gerbang Barat">Sabang (Ujung Barat / 95° BT)</option>
+                    <option value="Merauke (Papua) - Gerbang Timur">Merauke (Ujung Timur / 141° BT)</option>
+                    <option value="Pontianak (Kalimantan) - Khatulistiwa">Pontianak (Kota Tugu Khatulistiwa / 0°)</option>
+                    <option value="Pulau Rote (NTT) - Batas Selatan">Pulau Rote (Ujung Selatan / 11° LS)</option>
+                  </select>
+                </div>
+
+                <!-- Dropdown 2: Kendaraan -->
+                <div class="flex flex-col gap-1 text-white">
+                  <label class="text-[11px] font-bold uppercase tracking-wide opacity-95">2. Kendaraan Fantasi</label>
+                  <select id="story-vehicle" class="p-2.5 rounded-xl text-xs bg-white text-slate-800 border-none font-semibold focus:ring-2 focus:ring-indigo-300">
+                    <option value="Pesawat Terbang Kertas Ajaib">✈️ Pesawat Kertas Kinetik</option>
+                    <option value="Kapal Selam Detektor Samudra">🚢 Kapal Selam Detektor</option>
+                    <option value="Balon Udara Pengamat Awan">🎈 Balon Udara Raksasa</option>
+                  </select>
+                </div>
+
+                <!-- Dropdown 3: Fokus Pembelajaran -->
+                <div class="flex flex-col gap-1 text-white">
+                  <label class="text-[11px] font-bold uppercase tracking-wide opacity-95">3. Misi Penyelidikan</label>
+                  <select id="story-mission" class="p-2.5 rounded-xl text-xs bg-white text-slate-800 border-none font-semibold focus:ring-2 focus:ring-indigo-300">
+                    <option value="Mengapa matahari bersinar hangat sepanjang tahun (Iklim Tropis)">Mencari Kristal Panas Tropis (Iklim)</option>
+                    <option value="Menyelaraskan waktu antara WIB, WITA, dan WIT yang terganggu">Misi Jam Ajaib Nusantara (Zona Waktu)</option>
+                    <option value="Mengitari perbatasan luar dengan negara tetangga dan ombak Samudra Hindia">Menyusuri Batas Samudra & Tetangga</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button & Output Area inside Story Generator -->
+            <div class="mt-4 pt-4 border-t border-indigo-400/30 flex flex-col gap-3">
+              <button onclick="generateCustomStory()" class="w-full py-3 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-playful font-bold rounded-2xl shadow-lg transition active:scale-95 text-xs flex items-center justify-center gap-1">
+                <i class="fa-solid fa-bolt"></i> Racik Cerita Petualanganku!
+              </button>
+              
+              <!-- Story Output Box Modal-like inside sidebar or standalone -->
+              <button onclick="openLastStory()" id="btn-view-story" class="hidden w-full py-2 bg-white/20 hover:bg-white/30 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-book-open"></i> Baca Ulang Cerita Terakhir
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CUSTOM ALERTS & CONGRATS MODALS (No Browser Alert as per system instructions) -->
+  <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex justify-center items-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-amber-400 shadow-2xl p-6 text-center transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+      <div id="modal-icon" class="text-5xl text-amber-500 mb-3 animate-bounce">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="font-playful font-bold text-2xl text-slate-800 mb-2" id="modal-title">Selamat!</h3>
+      <p class="text-slate-600 text-sm mb-5" id="modal-desc">Kamu berhasil menyelesaikan petualangan ini dengan hasil yang luar biasa!</p>
+      <button onclick="closeModal()" class="w-full py-3 bg-gradient-to-r from-amber-400 to-orange-500 text-white font-bold rounded-xl shadow-lg shadow-orange-200 transition active:scale-95">
+        Lanjutkan Misi
+      </button>
+    </div>
+  </div>
+
+  <!-- AI STORY VIEWER MODAL -->
+  <div id="story-viewer-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex justify-center items-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border-4 border-indigo-500 shadow-2xl flex flex-col h-[80vh] overflow-hidden transform transition-all duration-300 scale-95 opacity-0" id="story-modal-content">
+      <!-- Modal Header -->
+      <div class="p-4 bg-indigo-600 text-white flex justify-between items-center shadow-md">
+        <h3 class="font-playful font-bold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-book-open"></i> Petualangan Kustom Kapten AI
+        </h3>
+        <button onclick="closeStoryModal()" class="text-white hover:text-rose-200 p-1">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <!-- Story Content body -->
+      <div id="story-content-body" class="flex-grow p-6 overflow-y-auto bg-amber-50/50 space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+        <!-- Rendered by AI -->
+      </div>
+      <!-- Modal Footer -->
+      <div class="p-3 bg-slate-100 border-t border-slate-200 flex justify-between items-center gap-2">
+        <button id="story-speech-btn" onclick="toggleStorySpeech()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5">
+          <i class="fa-solid fa-volume-high"></i> Bacakan Cerita
+        </button>
+        <button onclick="closeStoryModal()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition">
+          Selesai Membaca
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <p>&copy; 2026 Petualangan Nusantara. Hak Cipta Dilindungi Undang-Undang.</p>
+      <div class="flex items-center gap-1 text-[10px] text-amber-400 font-bold">
+        <i class="fa-solid fa-meteor animate-pulse"></i> Didukung oleh Teknologi Gemini AI & Simulasi Astronomi
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // App State Management
+    let currentSlide = 0;
+    let autoplayInterval = null;
+    let isAutoplayActive = false;
+    let xpPoints = 10;
+    let starsEarned = 1;
+    let isVoiceActive = true;
+    let activeMiniGame = null;
+    let lastGeneratedStory = "";
+    let isStorySpeaking = false;
+
+    // Database Presentasi (Isi Slide bersumber langsung dari Video)
+    const slidesData = [
+      {
+        id: 0,
+        chapter: "Misi Utama",
+        title: "Petualangan Nusantara",
+        narration: "Selamat datang di Petualangan Nusantara! Hari ini kita akan menjelajah letak geografis dan letak astronomis negara kita, langsung dari langit dan luar angkasa. Siapkan dirimu!",
+        render: () => `
+          <div class="text-center space-y-6 max-w-xl">
+            <div class="relative inline-block">
+              <!-- Illustrated Earth & Plane Graphic -->
+              <div class="w-48 h-48 rounded-full bg-sky-200/50 border-4 border-dashed border-sky-400 flex items-center justify-center relative mx-auto overflow-hidden">
+                <svg class="w-40 h-40 spin-slow opacity-90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="45" fill="#bae6fd"/>
+                  <!-- Green islands placeholder -->
+                  <path d="M20 40 C30 35, 40 45, 50 40 C60 35, 70 45, 80 40 L80 50 C70 55, 60 45, 50 50 C40 55, 30 45, 20 50 Z" fill="#22c55e"/>
+                  <path d="M15 60 C25 55, 35 65, 45 60 C55 55, 65 65, 75 60 L75 70 C65 75, 55 65, 45 70 C35 75, 25 65, 15 70 Z" fill="#15803d"/>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center animated-plane pointer-events-none">
+                  <i class="fa-solid fa-plane text-sky-600 text-5xl drop-shadow-md"></i>
+                </div>
+              </div>
+              <!-- Mini map pointer pins -->
+              <span class="absolute top-4 right-12 bg-red-500 text-white p-2 rounded-full text-xs shadow-lg animate-bounce"><i class="fa-solid fa-location-dot"></i></span>
+              <span class="absolute bottom-6 left-12 bg-amber-500 text-white p-1.5 rounded-full text-xs shadow-lg"><i class="fa-solid fa-compass"></i></span>
+            </div>
+            <div>
+              <h2 class="font-playful text-3xl md:text-4xl text-sky-600 font-extrabold leading-tight">Petualangan Nusantara!</h2>
+              <p class="text-slate-600 text-base font-bold mt-2">Menjelajahi Letak Geografis & Astronomis Indonesia</p>
+              <span class="inline-block mt-4 text-xs font-semibold bg-sky-100 text-sky-700 px-4 py-1.5 rounded-full border border-sky-200">Panduan Posisi dari Langit dan Luar Angkasa</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 1,
+        chapter: "Misi Geografis",
+        title: "Apa itu Letak Geografis?",
+        narration: "Bayangkan kamu sedang terbang naik pesawat. Letak geografis adalah posisi nyata Indonesia yang benar-benar bisa kamu lihat dari jendela pesawat di permukaan bumi! Kita bertetangga dengan negara dan samudra apa saja ya?",
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center max-w-3xl">
+            <!-- Cockpit window view graphic -->
+            <div class="relative mx-auto w-64 h-64 border-8 border-slate-700 bg-sky-300 rounded-full overflow-hidden shadow-2xl flex items-center justify-center">
+              <!-- Moving landscape/Clouds inside window -->
+              <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[10s]" style="background-image: radial-gradient(circle, #7dd3fc 0%, #0284c7 100%);"></div>
+              <!-- Floating Islands and Hills SVG inside cockpit -->
+              <div class="absolute bottom-0 w-full h-1/2 bg-emerald-500 rounded-t-full flex items-center justify-center">
+                <!-- Mini Volcanos with smoke -->
+                <div class="w-16 h-16 bg-emerald-600 rotate-45 transform translate-y-4 absolute left-12"></div>
+                <div class="w-12 h-12 bg-emerald-700 rotate-45 transform translate-y-4 absolute right-16"></div>
+              </div>
+              <div class="absolute top-12 left-10 text-white text-3xl opacity-40"><i class="fa-solid fa-cloud"></i></div>
+              <div class="absolute top-20 right-8 text-white text-2xl opacity-60"><i class="fa-solid fa-cloud"></i></div>
+              <!-- Cockpit Pilot outline overlay -->
+              <div class="absolute inset-0 border-[6px] border-slate-800 rounded-full pointer-events-none"></div>
+              <!-- Scope overlay -->
+              <div class="absolute inset-0 bg-sky-400/10 pointer-events-none border-t border-b border-dashed border-sky-400/30"></div>
+              <span class="absolute text-slate-800 font-bold bg-white/90 text-[10px] px-2 py-0.5 rounded border border-slate-500 top-2">Pemandangan Pesawat</span>
+            </div>
+            
+            <div class="space-y-4 text-center md:text-left">
+              <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-plane"></i> Posisi Nyata Bumi</span>
+              <h3 class="font-playful text-2xl font-bold text-slate-800 leading-snug">Letak Geografis</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Adalah lokasi suatu tempat berdasarkan kenyataannya di permukaan bumi. Sangat mudah diamati saat kita terbang tinggi melintasi pulau-pulau hijau kita!
+              </p>
+              <div class="bg-sky-50 border border-sky-200 p-3 rounded-2xl flex items-center gap-3">
+                <i class="fa-solid fa-circle-question text-sky-500 text-xl animate-pulse"></i>
+                <p class="text-xs text-sky-700 font-medium">Penasaran dengan tetangga dan lautan di sekitar kita? Klik tombol Lanjut!</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        chapter: "Misi Geografis",
+        title: "Posisi Roti Lapis Indonesia",
+        narration: "Indonesia berada di posisi roti lapis yang diapit oleh 2 Benua yaitu Asia dan Australia, serta 2 Samudra raksasa, yaitu Samudra Pasifik dan Samudra Hindia! Posisi silang yang luar biasa ramai ini membuat negara kita menjadi jalur utama perdagangan dunia.",
+        render: () => `
+          <div class="flex flex-col items-center max-w-xl w-full">
+            <h4 class="font-playful text-amber-600 font-bold text-lg mb-2 text-center">Roti Lapis Raksasa Dunia! <i class="fa-solid fa-burger"></i></h4>
+            
+            <!-- Sandwich Stack Animation -->
+            <div class="w-full max-w-sm flex flex-col gap-1 items-center relative py-4">
+              
+              <!-- Layer 1: Asia Bread -->
+              <div class="w-full bg-amber-100 border-2 border-amber-300 rounded-t-3xl py-2 px-4 shadow-sm text-center transform hover:-translate-y-1 transition duration-200">
+                <span class="font-playful text-slate-700 font-bold text-xs uppercase tracking-wide">Benua Asia (Atas)</span>
+              </div>
+
+              <!-- Layer 2: Pacific Ocean Water Splashes (Right side filling spacer) -->
+              <div class="w-11/12 flex justify-between gap-1">
+                <div class="flex-grow bg-blue-100 border border-blue-300 rounded-lg p-2 text-center text-[10px] font-bold text-blue-700">
+                  <i class="fa-solid fa-water"></i> Samudra Hindia (Kiri)
+                </div>
+                
+                <!-- Center Green Filling (Indonesia) -->
+                <div class="bg-emerald-500 border-2 border-emerald-600 rounded-lg p-3 text-center text-white flex flex-col justify-center items-center flex-grow max-w-[50%] animate-pulse">
+                  <span class="font-playful font-bold text-xs"><i class="fa-solid fa-map"></i> INDONESIA</span>
+                  <span class="text-[9px] text-emerald-100 font-semibold">"Isi Roti Lapis"</span>
+                </div>
+
+                <div class="flex-grow bg-sky-100 border border-sky-300 rounded-lg p-2 text-center text-[10px] font-bold text-sky-700">
+                  <i class="fa-solid fa-water"></i> Samudra Pasifik (Kanan)
+                </div>
+              </div>
+
+              <!-- Layer 3: Australia Bread -->
+              <div class="w-full bg-amber-200 border-2 border-amber-400 rounded-b-3xl py-2 px-4 shadow-md text-center transform hover:translate-y-1 transition duration-200">
+                <span class="font-playful text-slate-700 font-bold text-xs uppercase tracking-wide">Benua Australia (Bawah)</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center mt-3 max-w-md">
+              Posisi di tengah silang ini membuat Indonesia dilewati kapal kargo perdagangan internasional yang membawa aneka barang berharga dari seluruh dunia!
+            </p>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        chapter: "Misi Geografis",
+        title: "Siapa Saja Tetangga Kita?",
+        narration: "Mari tengok kompas kita! Di sebelah Utara ada Malaysia, Singapura, Filipina, serta Samudra Pasifik. Di sebelah Timur ada Papua Nugini. Di Selatan kita berbatasan dengan Australia dan Timor Leste. Sedangkan di sebelah Barat dipenuhi ombak luas Samudra Hindia.",
+        render: () => {
+          // Compass state interaction directly on click
+          setTimeout(() => {
+            const directions = {
+              utara: "Malaysia, Singapura, Filipina, Laut Cina Selatan, & Samudra Pasifik",
+              timur: "Papua Nugini & Samudra Pasifik",
+              selatan: "Australia, Timor Leste, & Samudra Hindia",
+              barat: "Samudra Hindia"
+            };
+            window.showNeighbor = (dir) => {
+              const textDiv = document.getElementById('neighbor-info-text');
+              textDiv.innerHTML = `<span class="capitalize font-bold text-sky-600">${dir}:</span> ${directions[dir]}`;
+              // Visual active state toggle
+              document.querySelectorAll('.compass-btn').forEach(btn => btn.classList.remove('bg-amber-400', 'text-slate-900'));
+              document.getElementById(`btn-${dir}`).classList.add('bg-amber-400', 'text-slate-900');
+            }
+          }, 100);
+
+          return `
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 max-w-2xl w-full">
+              <!-- Interactive Compass Graphic -->
+              <div class="relative w-48 h-48 bg-slate-800 rounded-full border-4 border-slate-700 flex items-center justify-center text-white shadow-xl">
+                <!-- Compass Rose Line -->
+                <div class="absolute w-full h-0.5 bg-slate-600"></div>
+                <div class="absolute h-full w-0.5 bg-slate-600"></div>
+                <!-- Compass center core -->
+                <div class="w-12 h-12 bg-slate-900 rounded-full border-2 border-amber-400 z-10 flex items-center justify-center">
+                  <i class="fa-solid fa-location-crosshairs text-amber-400 text-sm animate-pulse"></i>
+                </div>
+                <!-- Direction interactive buttons -->
+                <button id="btn-utara" onclick="showNeighbor('utara')" class="compass-btn absolute top-2 bg-slate-700/80 hover:bg-amber-400 text-xs font-bold px-2 py-1 rounded transition duration-150 border border-slate-500">U (Utara)</button>
+                <button id="btn-timur" onclick="showNeighbor('timur')" class="compass-btn absolute right-2 bg-slate-700/80 hover:bg-amber-400 text-xs font-bold px-2 py-1 rounded transition duration-150 border border-slate-500">T (Timur)</button>
+                <button id="btn-selatan" onclick="showNeighbor('selatan')" class="compass-btn absolute bottom-2 bg-slate-700/80 hover:bg-amber-400 text-xs font-bold px-2 py-1 rounded transition duration-150 border border-slate-500">S (Selatan)</button>
+                <button id="btn-barat" onclick="showNeighbor('barat')" class="compass-btn absolute left-2 bg-slate-700/80 hover:bg-amber-400 text-xs font-bold px-2 py-1 rounded transition duration-150 border border-slate-500">B (Barat)</button>
+              </div>
+
+              <!-- Neighbor Info Display Panel -->
+              <div class="flex-grow space-y-4 max-w-sm">
+                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full"><i class="fa-solid fa-compass"></i> Kompas Interaktif</span>
+                <h4 class="font-playful text-slate-800 font-bold text-lg">Sentuh Arah Kompas!</h4>
+                <p class="text-xs text-slate-500">Klik salah satu arah kompas di sebelah kiri untuk melihat tetangga terdekat Indonesia.</p>
+                <div id="neighbor-info-text" class="bg-sky-50 border-2 border-dashed border-sky-300 p-3.5 rounded-2xl text-slate-700 text-sm min-h-[60px] flex items-center justify-center text-center font-semibold">
+                  Menunggu kamu menekan arah kompas...
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 4,
+        chapter: "Misi Geografis",
+        title: "3 Kekuatan Super Geografis",
+        narration: "Berkat posisi istimewa ini, Indonesia dianugerahi 3 kekuatan super! Pertama: Ekonomi, sebagai jalur dagang internasional yang ramai. Kedua: Budaya, yang sangat beragam akibat akulturasi perdagangan masa lalu. Ketiga: Iklim Tropis dengan 2 musim hangat sepanjang tahun.",
+        render: () => `
+          <div class="space-y-4 max-w-4xl w-full">
+            <h3 class="font-playful font-bold text-slate-800 text-center text-xl">3 Kekuatan Super Indonesia <i class="fa-solid fa-crown text-amber-500"></i></h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Card 1: Ekonomi -->
+              <div class="bg-white border-2 border-emerald-100 hover:border-emerald-400 rounded-2xl p-4 text-center transition duration-200 shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fa-solid fa-ship text-xl"></i>
+                </div>
+                <h4 class="font-playful font-bold text-slate-800 text-sm">1. Ekonomi (Jalur Dagang)</h4>
+                <p class="text-slate-500 text-[11px] mt-1.5 leading-relaxed">Kapal asing ramai singgah, pelabuhan sibuk, menguntungkan perdagangan lokal!</p>
+              </div>
+
+              <!-- Card 2: Budaya -->
+              <div class="bg-white border-2 border-indigo-100 hover:border-indigo-400 rounded-2xl p-4 text-center transition duration-200 shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fa-solid fa-people-group text-xl"></i>
+                </div>
+                <h4 class="font-playful font-bold text-slate-800 text-sm">2. Budaya (Akulturasi)</h4>
+                <p class="text-slate-500 text-[11px] mt-1.5 leading-relaxed">Interaksi pedagang asing sejak dahulu melahirkan budaya, bahasa & kuliner yang sangat kaya!</p>
+              </div>
+
+              <!-- Card 3: Iklim -->
+              <div class="bg-white border-2 border-amber-100 hover:border-amber-400 rounded-2xl p-4 text-center transition duration-200 shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fa-solid fa-cloud-sun-rain text-xl"></i>
+                </div>
+                <h4 class="font-playful font-bold text-slate-800 text-sm">3. Iklim (Tropis Hangat)</h4>
+                <p class="text-slate-500 text-[11px] mt-1.5 leading-relaxed">Hanya 2 musim (Hujan & Kemarau) berkat angin monsun. Tanah subur melimpah!</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        chapter: "Misi Astronomis",
+        title: "Garis Astronomis & Kacamata Astronot",
+        narration: "Sekarang, ayo kita pakai kacamata astronot! Berbeda dengan letak geografis yang nyata terlihat, letak astronomis menggunakan garis khayal atau garis bantu yang digambar di atas globe atau peta. Fungsinya mirip koordinat presisi di Google Maps!",
+        render: () => {
+          // Interactivity to toggle astronomical glasses overlay
+          setTimeout(() => {
+            window.toggleGlasses = () => {
+              const overlay = document.getElementById('grid-overlay');
+              const btn = document.getElementById('glasses-btn');
+              if (overlay.classList.contains('opacity-0')) {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Lepas Kacamata';
+                btn.className = "px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition duration-200 shadow-md";
+              } else {
+                overlay.classList.add('opacity-0');
+                overlay.classList.remove('opacity-100');
+                btn.innerHTML = '<i class="fa-solid fa-glasses mr-1"></i> Aktifkan Kacamata';
+                btn.className = "px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-xs transition duration-200 shadow-md btn-pulse";
+              }
+            }
+          }, 100);
+
+          return `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center max-w-3xl w-full">
+              <!-- Globe container -->
+              <div class="relative w-56 h-56 mx-auto bg-slate-900 rounded-full border-4 border-indigo-400 overflow-hidden flex items-center justify-center shadow-lg">
+                <!-- Outer Space stars -->
+                <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <!-- Simulated Earth Globe -->
+                <div class="w-44 h-44 rounded-full bg-blue-500 relative flex items-center justify-center overflow-hidden transition-all">
+                  <div class="absolute inset-0 bg-cover bg-center opacity-80" style="background-image: radial-gradient(circle, #0284c7 0%, #1e3a8a 100%);"></div>
+                  <!-- Green archipelago mockup -->
+                  <div class="w-32 h-16 bg-emerald-500 rounded-full absolute rotate-12 blur-[1px]"></div>
+                  <!-- Glowing Grid overlay (Astronomical Line) -->
+                  <div id="grid-overlay" class="absolute inset-0 opacity-0 transition-opacity duration-500 bg-[linear-gradient(to_right,#38bdf8_1px,transparent_1px),linear-gradient(to_bottom,#38bdf8_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+                </div>
+                <!-- Scanning Frame HUD -->
+                <div class="absolute inset-0 border-2 border-dashed border-sky-400/30 rounded-full pointer-events-none animate-pulse"></div>
+              </div>
+
+              <div class="space-y-4 text-center md:text-left">
+                <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-user-astronaut"></i> Kacamata Astronot Aktif</span>
+                <h3 class="font-playful text-2xl font-bold text-slate-800">Letak Astronomis</h3>
+                <p class="text-slate-600 text-xs leading-relaxed">
+                  Garis khayal pembantu (bukan fisik nyata di laut/darat) yang digunakan para kartografer untuk menentukan letak koordinat presisi sebuah wilayah di bumi.
+                </p>
+                <div class="pt-2">
+                  <button id="glasses-btn" onclick="toggleGlasses()" class="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-xs transition duration-200 shadow-md btn-pulse">
+                    <i class="fa-solid fa-glasses mr-1"></i> Gunakan Kacamata Astronot
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 6,
+        chapter: "Misi Astronomis",
+        title: "Trik Hafal Garis Lintang & Bujur",
+        narration: "Biar gampang diingat, mari gunakan rumus ini! Lintang = Tidur (garis mendatar). Ini berfungsi membagi bumi menjadi Utara dan Selatan, serta menentukan tipe Iklim suatu negara. Sedangkan Bujur = Berdiri (garis tegak), membagi bumi Barat dan Timur untuk menentukan Zona Waktu.",
+        render: () => `
+          <div class="space-y-4 max-w-3xl w-full">
+            <h4 class="font-playful text-slate-800 text-center font-bold text-lg">Rumus Hafalan Cepat <i class="fa-solid fa-brain text-amber-500"></i></h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Lintang (Tidur) -->
+              <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-5 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-3 animate-pulse">
+                  <i class="fa-solid fa-bed"></i>
+                </div>
+                <h5 class="font-playful font-bold text-amber-800 text-base">Garis LINTANG (Tidur/Mendatar)</h5>
+                <p class="text-slate-600 text-xs mt-2 leading-relaxed">Membagi Bumi menjadi wilayah <strong>Utara & Selatan</strong>. Berperan penting menentukan <strong>Suhu & Iklim</strong> di suatu wilayah.</p>
+                <span class="mt-4 px-3 py-1 bg-amber-200/50 text-amber-900 font-bold text-[10px] rounded-full uppercase tracking-wider">Ingat: Lintang = Tidur</span>
+              </div>
+
+              <!-- Bujur (Tegak) -->
+              <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-5 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-sky-500 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-3 animate-pulse">
+                  <i class="fa-solid fa-arrows-up-down"></i>
+                </div>
+                <h5 class="font-playful font-bold text-sky-800 text-base">Garis BUJUR (Tegak/Berdiri)</h5>
+                <p class="text-slate-600 text-xs mt-2 leading-relaxed">Membagi Bumi menjadi wilayah <strong>Barat & Timur</strong>. Berperan penting menentukan pembagian <strong>Waktu</strong> daerah.</p>
+                <span class="mt-4 px-3 py-1 bg-sky-200/50 text-sky-900 font-bold text-[10px] rounded-full uppercase tracking-wider">Ingat: Bujur = Berdiri</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        chapter: "Misi Astronomis",
+        title: "Angka Ajaib & Garis Khatulistiwa",
+        narration: "Di manakah letak presisi koordinat kita? Catat angka ajaib ini: 6 derajat Lintang Utara sampai 11 derajat Lintang Selatan, serta 95 derajat Bujur Timur sampai 141 derajat Bujur Timur! Kita beruntung dilewati garis tengah bumi, Khatulistiwa nol derajat di Pontianak, bikin matahari setia bersinar hangat setiap hari.",
+        render: () => `
+          <div class="flex flex-col items-center justify-center max-w-2xl text-center space-y-6">
+            <div class="bg-gradient-to-br from-amber-400 to-orange-500 text-white font-playful font-bold text-xl md:text-2xl px-6 py-3.5 rounded-3xl shadow-xl animate-pulse tracking-wide border-2 border-white/20">
+              6° LU – 11° LS & 95° BT – 141° BT
+            </div>
+
+            <!-- Equator Visual Monument Mockup -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-slate-100 shadow-md max-w-sm w-full flex items-center gap-4">
+              <div class="text-3xl text-amber-500"><i class="fa-solid fa-sun text-4xl animate-spin-slow"></i></div>
+              <div class="text-left">
+                <h4 class="font-playful font-bold text-slate-800 text-xs">Garis Khatulistiwa (0°)</h4>
+                <p class="text-[10px] text-slate-500 leading-normal mt-0.5">Melewati kota Pontianak, Kalimantan Barat. Menghasilkan radiasi matahari konstan dan iklim tropis idaman.</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 max-w-md">
+              Karena letak astronomis ini, kita tidak mengalami musim salju beku, melainkan memiliki kekayaan hayati hutan hujan tropis yang tumbuh subur di seluruh pulau!
+            </p>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        chapter: "Misi Astronomis",
+        title: "Efek Garis Bujur: 3 Zona Waktu",
+        narration: "Karena rentangan bujur Indonesia membentang sangat panjang dari 95 derajat sampai 141 derajat Bujur Timur, wilayah kita terbagi rata menjadi 3 zona waktu yang berbeda, yaitu WIB di barat, WITA di tengah, dan WIT di timur! Selisihnya masing-masing tepat satu jam.",
+        render: () => {
+          // Interactive dynamic timezone adjustment
+          setTimeout(() => {
+            const rangeInput = document.getElementById('tz-slider');
+            const clocks = {
+              wib: document.getElementById('clock-wib'),
+              wita: document.getElementById('clock-wita'),
+              wit: document.getElementById('clock-wit')
+            };
+            const updateTimezones = () => {
+              const baseHours = parseInt(rangeInput.value);
+              // Set times
+              clocks.wib.innerHTML = `${String(baseHours).padStart(2, '0')}:00 WIB`;
+              clocks.wita.innerHTML = `${String((baseHours + 1) % 24).padStart(2, '0')}:00 WITA`;
+              clocks.wit.innerHTML = `${String((baseHours + 2) % 24).padStart(2, '0')}:00 WIT`;
+            };
+            rangeInput.addEventListener('input', updateTimezones);
+            updateTimezones(); // init
+          }, 100);
+
+          return `
+            <div class="space-y-4 max-w-3xl w-full flex flex-col items-center">
+              <h4 class="font-playful text-slate-800 font-bold text-lg text-center">Interaktif: Atur Slider Waktu Utama!</h4>
+              
+              <!-- Map zones display -->
+              <div class="grid grid-cols-3 gap-2 w-full max-w-md">
+                <!-- WIB -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 p-3 rounded-2xl text-center">
+                  <span class="block text-[10px] font-bold text-emerald-800">BARAT (WIB)</span>
+                  <span id="clock-wib" class="block font-playful text-lg font-bold text-slate-800 mt-1">07:00</span>
+                  <span class="text-[9px] text-slate-500">Jawa, Sumatra, Kalbar</span>
+                </div>
+                <!-- WITA -->
+                <div class="bg-amber-50 border-2 border-amber-200 p-3 rounded-2xl text-center">
+                  <span class="block text-[10px] font-bold text-amber-800">TENGAH (WITA)</span>
+                  <span id="clock-wita" class="block font-playful text-lg font-bold text-slate-800 mt-1">08:00</span>
+                  <span class="text-[9px] text-slate-500">Bali, Sulawesi, NTT, NTB</span>
+                </div>
+                <!-- WIT -->
+                <div class="bg-sky-50 border-2 border-sky-200 p-3 rounded-2xl text-center">
+                  <span class="block text-[10px] font-bold text-sky-800">TIMUR (WIT)</span>
+                  <span id="clock-wit" class="block font-playful text-lg font-bold text-slate-800 mt-1">09:00</span>
+                  <span class="text-[9px] text-slate-500">Papua, Maluku</span>
+                </div>
+              </div>
+
+              <!-- Time zone Slider -->
+              <div class="w-full max-w-xs pt-4">
+                <input type="range" id="tz-slider" min="5" max="12" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-500">
+                <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1">
+                  <span>Subuh (05:00)</span>
+                  <span>Pagi Utama</span>
+                  <span>Siang (12:00)</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 9,
+        chapter: "Misi Astronomis",
+        title: "Perjalanan Waktu Setiap Pagi!",
+        narration: "Ini dia bukti nyatanya! Saat temanmu di Jakarta baru masuk pintu gerbang sekolah jam 7 pagi, temanmu di Bali sudah belajar di jam pelajaran pertama karena di sana sudah jam 8. Bahkan, temanmu di Papua sudah bersiap istirahat di jam 9 pagi!",
+        render: () => `
+          <div class="space-y-4 max-w-4xl w-full">
+            <h4 class="font-playful text-center text-slate-800 font-bold text-lg">Kehidupan Nyata di Pagi Hari <i class="fa-solid fa-school text-indigo-500"></i></h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Jakarta (WIB) -->
+              <div class="bg-white border-2 border-emerald-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                <div class="text-center">
+                  <span class="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">Jakarta (WIB) - 07:00</span>
+                  <div class="text-4xl my-3 text-slate-600"><i class="fa-solid fa-school-flag"></i></div>
+                  <h5 class="font-bold text-slate-800 text-xs">Pintu Gerbang</h5>
+                  <p class="text-slate-500 text-[10px] mt-1">Siswa baru saja mengantre masuk sekolah bersama guru piket.</p>
+                </div>
+              </div>
+
+              <!-- Bali (WITA) -->
+              <div class="bg-white border-2 border-amber-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                <div class="text-center">
+                  <span class="inline-block px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-bold rounded-full">Bali (WITA) - 08:00</span>
+                  <div class="text-4xl my-3 text-slate-600"><i class="fa-solid fa-book-open-reader"></i></div>
+                  <h5 class="font-bold text-slate-800 text-xs">Belajar Serius</h5>
+                  <p class="text-slate-500 text-[10px] mt-1">Siswa sudah fokus mengerjakan latihan soal di kelas.</p>
+                </div>
+              </div>
+
+              <!-- Papua (WIT) -->
+              <div class="bg-white border-2 border-sky-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                <div class="text-center">
+                  <span class="inline-block px-2.5 py-0.5 bg-sky-100 text-sky-800 text-[10px] font-bold rounded-full">Papua (WIT) - 09:00</span>
+                  <div class="text-4xl my-3 text-slate-600"><i class="fa-solid fa-apple-whole"></i></div>
+                  <h5 class="font-bold text-slate-800 text-xs">Hampir Istirahat</h5>
+                  <p class="text-slate-500 text-[10px] mt-1">Siswa bersiap menutup buku dan makan bekal paginya bersama teman.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        chapter: "Misi Selesai",
+        title: "Kesimpulan Petualangan Kita!",
+        narration: "Hebat sekali! Sekarang kamu tahu rahasianya. Letak geografis menghubungkan kita dengan negara tetangga, sedangkan letak astronomis menentukan iklim hangat dan 3 pembagian waktu yang unik. Indonesia sungguh luar biasa, bukan? Selamat berpetualang ke arena permainan!",
+        render: () => `
+          <div class="text-center max-w-md mx-auto space-y-4">
+            <div class="text-6xl text-amber-500 animate-bounce"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 class="font-playful text-3xl font-bold text-slate-800">Misi Eksplorasi Selesai!</h3>
+            <p class="text-slate-600 text-sm">
+              Kamu telah sukses memahami seluruh letak geografis dan astronomis Nusantara kita tercinta.
+            </p>
+            <div class="bg-amber-100 border-2 border-dashed border-amber-300 p-4 rounded-3xl">
+              <span class="block font-bold text-amber-800 text-xs uppercase tracking-wider">Lencana Baru Didapatkan:</span>
+              <span class="block font-playful font-extrabold text-slate-800 text-lg mt-1"><i class="fa-solid fa-award text-amber-500"></i> Kapten Navigator Muda</span>
+            </div>
+            <div class="flex flex-col gap-2 pt-2">
+              <button onclick="switchMode('game')" class="w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-sky-200 hover:opacity-95 text-xs">
+                <i class="fa-solid fa-gamepad mr-1"></i> Mulai Main Game Interaktif
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // Initialize Presentation Playlist
+    function initPlaylist() {
+      const container = document.getElementById('playlist-container');
+      container.innerHTML = '';
+      slidesData.forEach((slide, idx) => {
+        const item = document.createElement('div');
+        item.className = `flex items-center gap-2.5 p-2 rounded-xl cursor-pointer border transition duration-200 ${idx === currentSlide ? 'bg-sky-500 text-white border-sky-400' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}`;
+        item.setAttribute('onclick', `jumpToSlide(${idx})`);
+        item.innerHTML = `
+          <div class="text-xs bg-black/10 w-6 h-6 rounded-full flex items-center justify-center font-bold shrink-0">${idx + 1}</div>
+          <div class="overflow-hidden">
+            <span class="block text-[10px] font-bold opacity-80 uppercase leading-none mb-0.5">${slide.chapter}</span>
+            <span class="block text-xs font-semibold truncate leading-tight">${slide.title}</span>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // Slide Mechanics
+    function renderSlide() {
+      const slide = slidesData[currentSlide];
+      
+      // Update Headers and Indicators
+      document.getElementById('badge-chapter').innerText = slide.chapter;
+      document.getElementById('title-slide-header').innerText = slide.title;
+      document.getElementById('slide-index').innerText = `${currentSlide + 1} / ${slidesData.length}`;
+      
+      const progressPercent = ((currentSlide + 1) / slidesData.length) * 100;
+      document.getElementById('slide-progress').style.width = `${progressPercent}%`;
+
+      // Update Screen Visualization with nice transition effect
+      const screen = document.getElementById('screen-visual');
+      screen.style.opacity = 0;
+      screen.style.transform = 'scale(0.95)';
+      
+      setTimeout(() => {
+        screen.innerHTML = slide.render();
+        screen.style.opacity = 1;
+        screen.style.transform = 'scale(1)';
+        screen.style.transition = 'all 0.30s ease-out';
+      }, 200);
+
+      // Subtitles & Text-To-Speech (Web Speech Synthesis in Indonesian)
+      document.getElementById('narrator-subtitle').innerText = slide.narration;
+      speakNarration(slide.narration);
+
+      // Highlight active playlist item
+      initPlaylist();
+    }
+
+    // Text to Speech logic
+    function speakNarration(text) {
+      if (!isVoiceActive) return;
+      window.speechSynthesis.cancel(); // cancel any active speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID'; // Indonesian voice
+      utterance.rate = 1.05; // slightly faster natural rate
+      
+      // Try to find a nice female Indonesian voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(voice => voice.lang.includes('id'));
+      if (idVoice) utterance.voice = idVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleVoice() {
+      isVoiceActive = !isVoiceActive;
+      const icon = document.getElementById('voice-icon');
+      if (isVoiceActive) {
+        icon.className = "fa-solid fa-volume-high text-sm";
+        speakNarration(slidesData[currentSlide].narration);
+      } else {
+        icon.className = "fa-solid fa-volume-xmark text-sm";
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slidesData.length - 1) {
+        currentSlide++;
+        renderSlide();
+        rewardXP(5);
+      } else {
+        // Complete
+        triggerModal("Petualangan Nusantara Selesai!", "Kamu hebat telah menyelesaikan seluruh pembelajaran! Sekarang, mari coba ketangkasanmu di Arena Game interaktif.", "fa-solid fa-trophy text-amber-500 animate-bounce");
+        switchMode('game');
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      currentSlide = idx;
+      renderSlide();
+    }
+
+    function resetPresentation() {
+      currentSlide = 0;
+      renderSlide();
+    }
+
+    // Autoplay Mechanics (acting like an automatic narrative video)
+    function toggleAutoplay() {
+      const btn = document.getElementById('autoplay-btn');
+      const icon = document.getElementById('autoplay-icon');
+      const txt = document.getElementById('autoplay-text');
+
+      if (isAutoplayActive) {
+        // Pause Autoplay
+        clearInterval(autoplayInterval);
+        isAutoplayActive = false;
+        btn.className = "px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition flex items-center gap-1.5 shadow-md shadow-emerald-200";
+        icon.className = "fa-solid fa-circle-play";
+        txt.innerText = "Putar Otomatis";
+      } else {
+        // Play Autoplay
+        isAutoplayActive = true;
+        btn.className = "px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl transition flex items-center gap-1.5 shadow-md shadow-rose-200 animate-pulse";
+        icon.className = "fa-solid fa-circle-pause";
+        txt.innerText = "Jeda Presentasi";
+        
+        // Loop triggers slide transition based on speech timing estimate or 8-second interval
+        autoplayInterval = setInterval(() => {
+          if (currentSlide < slidesData.length - 1) {
+            nextSlide();
+          } else {
+            toggleAutoplay(); // stop at end
+          }
+        }, 9000);
+      }
+    }
+
+    // XP Reward triggers
+    function rewardXP(amount) {
+      xpPoints += amount;
+      document.getElementById('xp-points').innerText = xpPoints;
+      // Stars based on xp tiers
+      const starContainer = document.getElementById('star-rewards');
+      starContainer.innerHTML = '';
+      starsEarned = Math.min(5, Math.floor(xpPoints / 20) + 1);
+      for (let i = 0; i < 5; i++) {
+        const star = document.createElement('i');
+        if (i < starsEarned) {
+          star.className = "fa-solid fa-star text-amber-300 text-sm animate-bounce";
+        } else {
+          star.className = "fa-solid fa-star text-white/30 text-sm";
+        }
+        starContainer.appendChild(star);
+      }
+    }
+
+    // Navigation and Mode Switcher
+    function switchMode(mode) {
+      const presContainer = document.getElementById('container-presentasi');
+      const gameContainer = document.getElementById('container-game');
+      const aiContainer = document.getElementById('container-ai');
+      
+      const btnPres = document.getElementById('nav-presentasi');
+      const btnGame = document.getElementById('nav-game');
+      const btnAI = document.getElementById('nav-ai');
+
+      // Stop voice overs when changing sections
+      window.speechSynthesis.cancel();
+      if (isAutoplayActive) toggleAutoplay();
+
+      // Hide all initially
+      presContainer.classList.add('hidden');
+      gameContainer.classList.add('hidden');
+      aiContainer.classList.add('hidden');
+
+      // Reset button stylings
+      btnPres.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 text-sky-700 hover:bg-sky-100";
+      btnGame.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 text-sky-700 hover:bg-sky-100";
+      btnAI.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 text-indigo-700 hover:bg-indigo-100";
+
+      if (mode === 'presentation') {
+        presContainer.classList.remove('hidden');
+        btnPres.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-sm";
+        renderSlide();
+      } else if (mode === 'game') {
+        gameContainer.classList.remove('hidden');
+        btnGame.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-sm";
+        quitGame();
+      } else if (mode === 'ai') {
+        aiContainer.classList.remove('hidden');
+        btnAI.className = "px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 bg-indigo-600 text-white shadow-sm";
+      }
+    }
+
+    // Modal Control Custom System (No alert)
+    function triggerModal(title, desc, iconClass = "fa-solid fa-circle-check text-amber-500") {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-desc').innerText = desc;
+      document.getElementById('modal-icon').className = `text-5xl mb-3 ${iconClass}`;
+      
+      const modal = document.getElementById('custom-modal');
+      const content = document.getElementById('modal-content');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      const content = document.getElementById('modal-content');
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    // ==========================================
+    // MINI-GAME ENGINE & SCRIPTS
+    // ==========================================
+    function startMiniGame(gameKey) {
+      document.getElementById('game-selection').classList.add('hidden');
+      document.getElementById('game-playground').classList.remove('hidden');
+      activeMiniGame = gameKey;
+
+      const playground = document.getElementById('game-content-area');
+      playground.innerHTML = ''; // reset
+
+      if (gameKey === 'rotilapis') {
+        renderRotiLapisGame(playground);
+      } else if (gameKey === 'gariskhayal') {
+        renderGarisKhayalGame(playground);
+      } else if (gameKey === 'zonawaktu') {
+        renderZonaWaktuGame(playground);
+      }
+    }
+
+    function quitGame() {
+      document.getElementById('game-selection').classList.remove('hidden');
+      document.getElementById('game-playground').classList.add('hidden');
+      activeMiniGame = null;
+    }
+
+    // GAME 1: ROTI LAPIS DRAG-AND-DROP PLACEHOLDER SIMULATOR
+    function renderRotiLapisGame(parent) {
+      parent.innerHTML = `
+        <div class="space-y-4 text-center max-w-lg mx-auto">
+          <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full"><i class="fa-solid fa-hamburger"></i> Misi Penyelaras Roti Lapis</span>
+          <h3 class="font-playful text-xl font-bold text-slate-800">Susun Posisi Silang Indonesia!</h3>
+          <p class="text-slate-500 text-xs">Pilihlah lokasi arah yang benar untuk masing-masing pilar pelindung Indonesia!</p>
+          
+          <div class="space-y-3 py-4">
+            <!-- Dynamic Questions / Buttons selectors simulating drop -->
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Asia -->
+              <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex flex-col justify-between">
+                <span class="font-bold text-xs text-slate-700">Manakah letak Benua Asia?</span>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="checkRotiLapis('Asia', 'Atas')" class="px-2 py-1 bg-sky-100 hover:bg-sky-500 hover:text-white rounded text-[10px] font-bold text-sky-700 transition">Utara (Atas)</button>
+                  <button onclick="checkRotiLapis('Asia', 'Bawah')" class="px-2 py-1 bg-slate-100 hover:bg-slate-300 rounded text-[10px] font-bold text-slate-600 transition">Selatan (Bawah)</button>
+                </div>
+              </div>
+              
+              <!-- Australia -->
+              <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex flex-col justify-between">
+                <span class="font-bold text-xs text-slate-700">Manakah letak Benua Australia?</span>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="checkRotiLapis('Australia', 'Atas')" class="px-2 py-1 bg-slate-100 hover:bg-slate-300 rounded text-[10px] font-bold text-slate-600 transition">Utara (Atas)</button>
+                  <button onclick="checkRotiLapis('Australia', 'Bawah')" class="px-2 py-1 bg-sky-100 hover:bg-sky-500 hover:text-white rounded text-[10px] font-bold text-sky-700 transition">Selatan (Bawah)</button>
+                </div>
+              </div>
+
+              <!-- Samudra Pasifik -->
+              <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex flex-col justify-between">
+                <span class="font-bold text-xs text-slate-700">Manakah letak Samudra Pasifik?</span>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="checkRotiLapis('Pasifik', 'Kiri')" class="px-2 py-1 bg-slate-100 hover:bg-slate-300 rounded text-[10px] font-bold text-slate-600 transition">Barat (Kiri)</button>
+                  <button onclick="checkRotiLapis('Pasifik', 'Kanan')" class="px-2 py-1 bg-sky-100 hover:bg-sky-500 hover:text-white rounded text-[10px] font-bold text-sky-700 transition">Timur (Kanan)</button>
+                </div>
+              </div>
+
+              <!-- Samudra Hindia -->
+              <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl flex flex-col justify-between">
+                <span class="font-bold text-xs text-slate-700">Manakah letak Samudra Hindia?</span>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="checkRotiLapis('Hindia', 'Kiri')" class="px-2 py-1 bg-sky-100 hover:bg-sky-500 hover:text-white rounded text-[10px] font-bold text-sky-700 transition">Barat (Kiri)</button>
+                  <button onclick="checkRotiLapis('Hindia', 'Kanan')" class="px-2 py-1 bg-slate-100 hover:bg-slate-300 rounded text-[10px] font-bold text-slate-600 transition">Timur (Kanan)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div id="game-feedback" class="text-xs font-bold text-emerald-600 min-h-[20px]"></div>
+        </div>
+      `;
+
+      let score = 0;
+      window.checkRotiLapis = (item, answer) => {
+        let correct = false;
+        if (item === 'Asia' && answer === 'Atas') correct = true;
+        if (item === 'Australia' && answer === 'Bawah') correct = true;
+        if (item === 'Pasifik' && answer === 'Kanan') correct = true;
+        if (item === 'Hindia' && answer === 'Kiri') correct = true;
+
+        const fdb = document.getElementById('game-feedback');
+        if (correct) {
+          fdb.className = "text-xs font-bold text-emerald-600";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Mantap! Posisi ${item} di ${answer} sangat tepat!`;
+          score++;
+          rewardXP(10);
+          if (score === 4) {
+            triggerModal("Misi Sempurna!", "Kamu berhasil menempatkan seluruh elemen pertahanan posisi silang Indonesia!", "fa-solid fa-sandwich text-emerald-500");
+            quitGame();
+          }
+        } else {
+          fdb.className = "text-xs font-bold text-rose-500";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Opos, kurang tepat! Coba ingat letak koordinat arah angin ${item}.`;
+        }
+      }
+    }
+
+    // GAME 2: GARIS KHAYAL SORTING (Lintang vs Bujur)
+    function renderGarisKhayalGame(parent) {
+      const items = [
+        { text: "Mengelompokkan Iklim Tropis", type: "lintang" },
+        { text: "Membagi Zona Waktu daerah", type: "bujur" },
+        { text: "Garis Lintang = Mendatar/Tidur", type: "lintang" },
+        { text: "Garis Bujur = Berdiri/Tegak", type: "bujur" },
+        { text: "Mengukur posisi Utara & Selatan", type: "lintang" },
+        { text: "Mengukur posisi Barat & Timur", type: "bujur" }
+      ];
+      let currentItemIdx = 0;
+
+      window.solveSorting = (choice) => {
+        const item = items[currentItemIdx];
+        const fdb = document.getElementById('sort-feedback');
+        
+        if (item.type === choice) {
+          fdb.className = "text-xs font-bold text-emerald-600";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Betul! "${item.text}" adalah ciri dari ${choice}.`;
+          rewardXP(10);
+        } else {
+          fdb.className = "text-xs font-bold text-rose-500";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Salah! "${item.text}" harusnya masuk ke ${item.type}.`;
+        }
+
+        currentItemIdx++;
+        if (currentItemIdx < items.length) {
+          setTimeout(showNextSortCard, 1200);
+        } else {
+          setTimeout(() => {
+            triggerModal("Pakar Garis Khayal!", "Kamu telah memahami perbedaan Garis Lintang dan Bujur secara utuh!", "fa-solid fa-award text-amber-500");
+            quitGame();
+          }, 1500);
+        }
+      };
+
+      const showNextSortCard = () => {
+        document.getElementById('sort-card').innerText = items[currentItemIdx].text;
+        document.getElementById('sort-feedback').innerText = '';
+      };
+
+      parent.innerHTML = `
+        <div class="space-y-6 text-center max-w-md mx-auto">
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full"><i class="fa-solid fa-lines-leaning"></i> Misi Pilah Garis Khayal</span>
+          <h3 class="font-playful text-xl font-bold text-slate-800">Klasifikasikan Pernyataan di Bawah!</h3>
+          
+          <div class="bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 rounded-3xl p-6 shadow-md min-h-[100px] flex items-center justify-center font-bold text-indigo-900 text-sm md:text-base" id="sort-card">
+            ${items[0].text}
+          </div>
+
+          <div class="flex justify-center gap-4">
+            <button onclick="solveSorting('lintang')" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition shadow-md">Garis Lintang (Tidur)</button>
+            <button onclick="solveSorting('bujur')" class="px-6 py-2.5 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl text-xs transition shadow-md">Garis Bujur (Berdiri)</button>
+          </div>
+
+          <div id="sort-feedback" class="text-xs font-bold text-emerald-600 min-h-[20px]"></div>
+        </div>
+      `;
+    }
+
+    // GAME 3: CLOCK TIMEZONE SYNCHRONIZER
+    function renderZonaWaktuGame(parent) {
+      parent.innerHTML = `
+        <div class="space-y-6 text-center max-w-lg mx-auto">
+          <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full"><i class="fa-solid fa-clock"></i> Misi Sinkronisasi Pagi</span>
+          <h3 class="font-playful text-xl font-bold text-slate-800">Bantu Anak-Anak Sekolah Masuk Tepat Waktu!</h3>
+          <p class="text-slate-500 text-xs">Geser Jam WIB agar selaras dengan aktivitas masing-masing wilayah di bawah!</p>
+          
+          <div class="bg-slate-50 border border-slate-200 p-4 rounded-3xl space-y-4">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white p-2 rounded-xl border border-slate-100">
+                <span class="block text-[10px] font-bold text-slate-500">Jakarta (WIB)</span>
+                <span class="block font-playful text-base font-bold text-emerald-600 mt-0.5" id="game-wib">07:00</span>
+                <span class="text-[9px] text-slate-400">Masuk Gerbang</span>
+              </div>
+              <div class="bg-white p-2 rounded-xl border border-slate-100">
+                <span class="block text-[10px] font-bold text-slate-500">Bali (WITA)</span>
+                <span class="block font-playful text-base font-bold text-amber-600 mt-0.5" id="game-wita">08:00</span>
+                <span class="text-[9px] text-slate-400">Belajar Serius</span>
+              </div>
+              <div class="bg-white p-2 rounded-xl border border-slate-100">
+                <span class="block text-[10px] font-bold text-slate-500">Papua (WIT)</span>
+                <span class="block font-playful text-base font-bold text-sky-600 mt-0.5" id="game-wit">09:00</span>
+                <span class="text-[9px] text-slate-400">Jam Istirahat</span>
+              </div>
+            </div>
+
+            <!-- Interaktif Slider slider for hours -->
+            <div class="pt-2">
+              <input type="range" id="game-hour-slider" min="5" max="12" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+              <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1">
+                <span>05:00 Pagi</span>
+                <span>08:00 Utama</span>
+                <span>12:00 Siang</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="checkTimezones()" class="w-full py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-xs transition">Verifikasi Waktu Sekolah!</button>
+          <div id="time-feedback" class="text-xs font-bold text-emerald-600 min-h-[20px]"></div>
+        </div>
+      `;
+
+      // Live bind inside scope
+      const slider = document.getElementById('game-hour-slider');
+      const wibText = document.getElementById('game-wib');
+      const witaText = document.getElementById('game-wita');
+      const witText = document.getElementById('game-wit');
+
+      slider.addEventListener('input', () => {
+        const h = parseInt(slider.value);
+        wibText.innerHTML = `${String(h).padStart(2, '0')}:00`;
+        witaText.innerHTML = `${String((h + 1) % 24).padStart(2, '0')}:00`;
+        witText.innerHTML = `${String((h + 2) % 24).padStart(2, '0')}:00`;
+      });
+
+      window.checkTimezones = () => {
+        const val = parseInt(slider.value);
+        const fdb = document.getElementById('time-feedback');
+        
+        if (val === 7) {
+          fdb.className = "text-xs font-bold text-emerald-600";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Selamat! Jam ${val}:00 WIB adalah patokan tepat saat siswa Jakarta masuk gerbang sekolah, siswa Bali jam 8 mulai belajar, dan Papua jam 9 istirahat.`;
+          rewardXP(15);
+          setTimeout(() => {
+            triggerModal("Master Waktu!", "Kamu berhasil menyelaraskan waktu sekolah di 3 zona waktu Indonesia!", "fa-solid fa-clock text-indigo-500");
+            quitGame();
+          }, 1500);
+        } else {
+          fdb.className = "text-xs font-bold text-rose-500";
+          fdb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Salah! Di jam ${val}:00 WIB, anak-anak sekolah akan kepagian atau kesiangan. Coba posisikan ke jam 7 pagi WIB.`;
+        }
+      }
+    }
+
+    // ==========================================
+    // GEMINI AI INTEGRATION ENGINE
+    // ==========================================
+    const SYSTEM_INSTRUCTION_CHAT = `Kamu adalah Kapten Pilot, asisten belajar geografi Nusantara yang ramah, seru, interaktif, dan cerdas untuk anak-anak sekolah dasar.
+Tugasmu adalah menjawab segala pertanyaan pengguna tentang Geografi, Letak Astronomis, Letak Geografis, Garis Lintang, Garis Bujur, Khatulistiwa, Iklim, Flora-Fauna, dan Pembagian Zona Waktu (WIB, WITA, WIT) di Indonesia.
+Gunakan bahasa Indonesia yang santun, menyenangkan, penuh analogi sederhana, berikan semangat, serta tambahkan emoji yang relevan.
+Jangan gunakan penjelasan yang terlalu panjang atau rumit. Batasi jawaban maksimal 2-3 paragraf agar anak-anak tidak bosan membaca.`;
+
+    const SYSTEM_INSTRUCTION_STORY = `Kamu adalah Pengarang Cerita Petualangan Anak Nusantara yang andal.
+Tugasmu adalah membuat cerita pendek fiksi petualangan anak-anak yang interaktif, mendidik, dan seru berlatar belakang di Indonesia.
+Misi, titik awal keberangkatan, dan kendaraan harus sesuai dengan apa yang dipilih pengguna.
+Cerita harus disajikan dengan struktur:
+1. Judul Cerita yang Keren dan Menarik (gunakan tag 🚨/🌟/🎈 di awal).
+2. Tiga bagian narasi yang seru (Pengenalan, Masalah Geografis/Misi, dan Penyelesaian Edukatif).
+3. Di akhir cerita, tambahkan "Teka-teki Kapten" (1 pertanyaan pilihan ganda sederhana tentang isi materi di dalam cerita beserta kunci jawabannya yang disembunyikan).
+Gunakan bahasa Indonesia yang hidup, menyenangkan, menginspirasi, serta gunakan format HTML sederhana seperti <p> dan <strong> untuk memperindah teks cerita di layar. Jauhkan istilah rumit tanpa penjelasan.`;
+
+    // Fetch call with exponential backoff handling throttling
+    async function fetchGeminiAPI(systemPrompt, userPrompt) {
+      const apiKey = ""; // Canvas runtime handles injecting the correct key if empty
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      let retries = 3;
+      let delay = 1000;
+
+      while (retries >= 0) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (response.status === 429 && retries > 0) {
+              // Rate limit met, backoff and retry
+              await new Promise(resolve => setTimeout(resolve, delay));
+              retries--;
+              delay *= 2;
+              continue;
+            }
+            throw new Error(`Koneksi AI gagal: status ${response.status}`);
+          }
+
+          const result = await response.json();
+          const candidateText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (candidateText) {
+            return candidateText;
+          } else {
+            throw new Error("Respons AI kosong.");
+          }
+        } catch (error) {
+          if (retries === 0) {
+            throw error;
+          }
+          await new Promise(resolve => setTimeout(resolve, delay));
+          retries--;
+          delay *= 2;
+        }
+      }
+    }
+
+    // Tanya Kapten AI - Send User Message
+    async function sendUserMessage() {
+      const inputEl = document.getElementById('ai-chat-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      appendChatMessage("user", text);
+      inputEl.value = "";
+
+      // Append typing indicator
+      const typingId = appendChatTypingIndicator();
+
+      try {
+        const response = await fetchGeminiAPI(SYSTEM_INSTRUCTION_CHAT, text);
+        removeChatTypingIndicator(typingId);
+        appendChatMessage("ai", response);
+      } catch (err) {
+        removeChatTypingIndicator(typingId);
+        appendChatMessage("ai", "Aduh, maaf Petualang! Mesin komunikasiku sedang mengalami gangguan sinyal kosmik. Bisa tolong ulangi pertanyaannya sebentar lagi? 🚀🔧");
+        console.error(err);
+      }
+    }
+
+    function handleChatKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendUserMessage();
+      }
+    }
+
+    function sendQuickQuery(queryText) {
+      document.getElementById('ai-chat-input').value = queryText;
+      sendUserMessage();
+    }
+
+    function appendChatMessage(sender, text) {
+      const container = document.getElementById('chat-messages-container');
+      const msgDiv = document.createElement('div');
+      
+      if (sender === "user") {
+        msgDiv.className = "flex gap-2.5 max-w-[85%] ml-auto justify-end";
+        msgDiv.innerHTML = `
+          <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm">
+            <p class="font-bold text-[10px] text-indigo-200 mb-0.5">Petualang</p>
+            ${text}
+          </div>
+          <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 shadow-sm font-bold text-xs">
+            U
+          </div>
+        `;
+      } else {
+        msgDiv.className = "flex gap-2.5 max-w-[85%]";
+        msgDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <i class="fa-solid fa-user-astronaut text-xs"></i>
+          </div>
+          <div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm leading-relaxed">
+            <p class="font-bold text-indigo-700 text-xs mb-1">Kapten Pilot AI</p>
+            ${text.replace(/\n/g, "<br>")}
+          </div>
+        `;
+      }
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendChatTypingIndicator() {
+      const container = document.getElementById('chat-messages-container');
+      const indicatorId = "typing-" + Date.now();
+      const div = document.createElement('div');
+      div.id = indicatorId;
+      div.className = "flex gap-2.5 max-w-[85%]";
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+          <i class="fa-solid fa-user-astronaut text-xs"></i>
+        </div>
+        <div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm">
+          <span class="flex items-center gap-1">
+            <span class="w-2 h-2 bg-indigo-600 rounded-full animate-bounce"></span>
+            <span class="w-2 h-2 bg-indigo-600 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-2 h-2 bg-indigo-600 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+          </span>
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return indicatorId;
+    }
+
+    function removeChatTypingIndicator(id) {
+      const indicator = document.getElementById(id);
+      if (indicator) indicator.remove();
+    }
+
+    // ==========================================
+    // AI STORYTELLER GENERATOR
+    // ==========================================
+    async function generateCustomStory() {
+      const city = document.getElementById('story-city').value;
+      const vehicle = document.getElementById('story-vehicle').value;
+      const mission = document.getElementById('story-mission').value;
+
+      // Construct interactive loading screen inside modal
+      const body = document.getElementById('story-content-body');
+      body.innerHTML = `
+        <div class="flex flex-col items-center justify-center py-12 text-center space-y-4">
+          <div class="w-20 h-20 rounded-full border-4 border-dashed border-indigo-600 flex items-center justify-center relative animate-spin">
+            <i class="fa-solid fa-plane-departure text-indigo-600 text-3xl"></i>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="font-playful font-bold text-slate-800 text-lg">Mempersiapkan Navigasi...</h4>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">Kapten AI sedang menghitung koordinat, menyalakan mesin <strong>${vehicle}</strong>, dan bertolak dari <strong>${city}</strong> menuju petualanganmu!</p>
+          </div>
+        </div>
+      `;
+      openStoryModalDirect();
+
+      const promptText = `Buat cerita petualangan fiksi anak-anak dengan konfigurasi ini:
+- Titik Keberangkatan: ${city}
+- Kendaraan Fantasi: ${vehicle}
+- Misi Penyelidikan: ${mission}
+
+Pastikan mengandung unsur pendidikan geografi yang logis dari letak astronomis atau letak geografis Indonesia yang telah kita pelajari!`;
+
+      try {
+        const story = await fetchGeminiAPI(SYSTEM_INSTRUCTION_STORY, promptText);
+        lastGeneratedStory = story;
+        
+        // Render generated story
+        body.innerHTML = story;
+        document.getElementById('btn-view-story').classList.remove('hidden');
+        rewardXP(20); // reward reading
+      } catch (err) {
+        body.innerHTML = `
+          <div class="text-center space-y-3 py-6">
+            <div class="text-rose-500 text-5xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h4 class="font-playful font-bold text-slate-800 text-lg">Gagal Meracik Cerita</h4>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto">Sinyal satelit navigasi Kapten AI terputus. Silakan coba klik tombol **Racik Cerita** kembali petualang!</p>
+          </div>
+        `;
+        console.error(err);
+      }
+    }
+
+    function openStoryModalDirect() {
+      window.speechSynthesis.cancel();
+      isStorySpeaking = false;
+      document.getElementById('story-speech-btn').innerHTML = '<i class="fa-solid fa-volume-high"></i> Bacakan Cerita';
+
+      const modal = document.getElementById('story-viewer-modal');
+      const content = document.getElementById('story-modal-content');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    }
+
+    function openLastStory() {
+      if (!lastGeneratedStory) return;
+      document.getElementById('story-content-body').innerHTML = lastGeneratedStory;
+      openStoryModalDirect();
+    }
+
+    function closeStoryModal() {
+      window.speechSynthesis.cancel();
+      isStorySpeaking = false;
+
+      const modal = document.getElementById('story-viewer-modal');
+      const content = document.getElementById('story-modal-content');
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    function toggleStorySpeech() {
+      const btn = document.getElementById('story-speech-btn');
+      if (isStorySpeaking) {
+        window.speechSynthesis.cancel();
+        isStorySpeaking = false;
+        btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Bacakan Cerita';
+      } else {
+        const textContent = document.getElementById('story-content-body').innerText;
+        window.speechSynthesis.cancel(); // safety reset
+
+        const utterance = new SpeechSynthesisUtterance(textContent);
+        utterance.lang = 'id-ID';
+        utterance.rate = 1.0;
+        
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(voice => voice.lang.includes('id'));
+        if (idVoice) utterance.voice = idVoice;
+
+        utterance.onend = () => {
+          isStorySpeaking = false;
+          btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Bacakan Cerita';
+        };
+
+        window.speechSynthesis.speak(utterance);
+        isStorySpeaking = true;
+        btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> Hentikan Suara';
+      }
+    }
+
+    // App Initialization on Load
+    window.onload = function() {
+      renderSlide();
+    };
+  </script>
+</body>
+</html>
